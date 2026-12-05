@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>穴埋め授業ボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+/* ====== ここに Firebase の設定を貼り付けます（手順はページを開くと表示されます） ====== */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAXPNQD6yKwwOFDjzOWg3E5HT4oBSP1TyU",
+  authDomain: "my-physical-mathematics-2027.firebaseapp.com",
+  databaseURL: "https://my-physical-mathematics-2027-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "my-physical-mathematics-2027",
+  storageBucket: "my-physical-mathematics-2027.firebasestorage.app",
+  messagingSenderId: "605928413892",
+  appId: "1:605928413892:web:007a1c3d02ec3cd8c74791",
+  measurementId: "G-10KY4TVG1J"
+};
+/* ====================================================================================== */
+</script>
+<style>
+/* VOICE everyday classroom: calm, legible on a phone held in one hand
+   IDEA a printed math worksheet under a chalkboard; the teacher writes the proof into the boxes step by step
+   PICTURE the worksheet itself, its answer boxes filling with chalk-yellow as each step is revealed
+   COLOUR blackboard green band, paper white, chalk yellow accent, ink near-black
+   TYPE Zen Kaku Gothic New 900 titles + BIZ UDPGothic body (UD font made for schools) + KaTeX for math
+   LAYOUT board band with title and progress; sheet column up to 880px; teacher control bar sticky at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ec,#0f1a15);--paper:light-dark(#fff,#18261f);--ink:light-dark(#17201c,#e8eee9);--mute:light-dark(#5b6a62,#9fb1a7);--line:light-dark(#d9e2dc,#2a3d33);--board:light-dark(#1f4a3a,#16382b);--chalk:#f6d53b;--hit:light-dark(#fff3b8,#3d3612);--edge:light-dark(#9fb2a7,#4d6658)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{min-height:44px;border-radius:10px;border:1.5px solid var(--edge);background:var(--paper);padding:0 16px;cursor:pointer;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.tch:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,36px);padding-inline:max(4vw,16px)}
+.top{background:var(--board);color:#f3f6f1;background-image:radial-gradient(120% 80% at 10% 0%,rgba(255,255,255,.07),transparent 60%)}
+.top .in{max-width:880px;margin:0 auto;display:grid;gap:10px}
+.top h1{font:900 clamp(24px,4.2vw,38px)/1.15 "Zen Kaku Gothic New",sans-serif;margin:0;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#cfe0d6;font-size:15px}
+.prog{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.track{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}
+.track i{display:block;height:100%;background:var(--chalk);border-radius:6px;transition:width .5s}
+.cnt{font-weight:700;color:#fff;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#7be08f;box-shadow:0 0 0 4px rgba(123,224,143,.2)}
+.live.off::before{background:#f08a7e;box-shadow:0 0 0 4px rgba(240,138,126,.2)}
+.size{display:flex;gap:6px}
+.size button{background:transparent;border-color:rgba(255,255,255,.35);color:#fff;min-width:44px;padding:0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{background:transparent;color:#e2ece6;border-color:rgba(255,255,255,.3)}
+.tabs button[aria-selected=true]{background:var(--chalk);color:#1b2a22;border-color:var(--chalk)}
+main{max-width:880px;margin:0 auto}
+.done{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--hit);border:1.5px solid #c9a400;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:700}
+.done span{flex:1 1 220px}
+.done button{background:var(--board);color:#fff;border-color:var(--board)}
+.paper{background:var(--paper);border-radius:14px;border:1px solid var(--line);padding:clamp(18px,4vw,44px)}
+.sheet{font-size:calc(17px*var(--z,1));line-height:2.1}
+.sheet h2{font:900 1.15em/1.4 "Zen Kaku Gothic New",sans-serif;margin:.6em 0 .3em;padding-bottom:.2em;border-bottom:2px solid var(--ink)}
+.sheet h2:first-child{margin-top:0}
+.sheet p{margin:0;padding:.1em 0;border-bottom:1px dashed var(--line)}
+.katex{font-size:1.08em}
+.katex-display{margin:.3em 0;overflow-x:auto;overflow-y:hidden;padding:.2em 0}
+.bk{display:inline-flex;align-items:center;gap:.35em;vertical-align:middle;min-width:5.5em;min-height:2em;margin:.1em .15em;padding:0 .5em;line-height:1.4;border:2px solid var(--edge);border-radius:8px;background:var(--paper)}
+.bk .n,.blk .n{flex:none;font-size:.78em;color:var(--mute);font-weight:700}
+.bk .a{font-weight:700;padding:.15em 0}
+.blk{display:block;margin:.5em 0;padding:.5em .9em .6em;border:2px dashed var(--edge);border-radius:10px;background:var(--paper);line-height:1.9}
+.blk .n{display:block;line-height:1.6}
+.blk .ln{min-height:2em}
+.blk .gap{height:calc(var(--k,1)*2.1em);background:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),var(--line) calc(2.1em - 1px) 2.1em)}
+.on{background:var(--hit);border-color:#c9a400;border-style:solid}
+.new{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(.97);box-shadow:0 0 0 0 rgba(246,213,59,.9)}40%{transform:scale(1.02)}100%{transform:scale(1);box-shadow:0 0 0 14px rgba(246,213,59,0)}}
+.tch{cursor:pointer}
+.tch:not(.on) .a,.tch:not(.on) .ln,.tch:not(.on) .fig{opacity:.45}
+.tch:hover{border-color:var(--ink)}
+.fig{margin:.6em 0;text-align:center;line-height:1.5}
+.fig img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px;border:1px solid var(--line);vertical-align:top;min-height:40px}
+.fig figcaption{font-size:.85em;color:var(--mute);margin-top:.3em}
+.note{color:var(--mute);font-size:14px;margin:14px 2px 0}
+.bar{position:sticky;bottom:0;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px max(4vw,16px);z-index:5}
+.bar .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.go{background:var(--board);color:#fff;border-color:var(--board)}
+.bar .st{margin-left:auto;color:var(--mute);font-size:14px}
+.ed{display:grid;gap:14px}
+.ed label{font-weight:700;display:grid;gap:6px}
+.ed input,.ed textarea{font-size:16px;border:1.5px solid var(--edge);border-radius:10px;padding:10px 12px;background:var(--paper);width:100%}
+.ed textarea{min-height:340px;line-height:1.7;font-family:ui-monospace,"BIZ UDGothic",monospace}
+.help{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.8}
+.help code,.setup code{background:var(--hit);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pvw{display:grid;gap:6px;font-weight:700}
+.pvw .paper{padding:16px;font-weight:400;max-height:70vh;overflow:auto}
+.drop{outline:3px dashed var(--chalk);outline-offset:2px}
+.setup{display:grid;gap:12px}
+.setup h2{font:900 24px/1.3 "Zen Kaku Gothic New",sans-serif;margin:0}
+.setup ol{margin:0;padding-left:1.4em;line-height:1.9}
+.setup pre{background:var(--bg);border-radius:10px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0}
+.warn{border:2px solid #c0392b;border-radius:12px;padding:14px 16px;background:var(--paper)}
+@media(max-width:600px){.bar .st{width:100%;margin:0}.blk{padding:.4em .6em}}
+@media print{.top .meta,.tabs,.bar,.done,.note,#v-edit{display:none!important}.top{background:none;color:#000;padding:0 0 8px}.top h1{color:#000}body{background:#fff}.paper{border:0;padding:0}.on{background:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="band top"><div class="in">
+<h1 id="ttl">読み込み中…</h1>
+<div class="meta">
+<div class="prog"><div class="track"><i id="pbar" style="width:0"></i></div><span class="cnt" id="cnt"></span></div>
+<span class="live" id="live">接続中…</span>
+<div class="size" aria-label="文字の大きさ"><button id="zm" aria-label="文字を小さく">A−</button><button id="zp" aria-label="文字を大きく">A＋</button></div>
+</div>
+<div class="tabs" id="tabs" hidden role="tablist">
+<button id="t-lesson" role="tab" aria-selected="true">授業で表示</button>
+<button id="t-edit" role="tab" aria-selected="false">プリントを編集</button>
+<button id="t-preview" role="tab" aria-selected="false">学生の画面</button>
+<button id="t-out">ログアウト</button>
+</div>
+</div></header>
+
+<main class="band">
+<section id="v-setup" hidden><div class="paper setup" id="setup"></div></section>
+<section id="v-sheet">
+<div class="done" id="done" hidden><span>すべて記入済みです。このプリントを保存できます。</span><button id="pr">印刷・PDFで保存</button><button id="dl">ファイルで保存</button></div>
+<div class="paper"><div class="sheet" id="sheet"><p>まだプリントが配信されていません。先生が配信すると、ここに表示されます。</p></div></div>
+<p class="note" id="note"></p>
+</section>
+<section id="v-edit" hidden><div class="paper ed">
+<div class="row"><select id="f-list" aria-label="保存済みのプリント"></select><button id="f-new">新しいプリント</button><button id="f-del">このプリントを削除</button></div>
+<label>タイトル<input id="f-title" maxlength="80"></label>
+<label>本文<textarea id="f-src" spellcheck="false"></textarea></label>
+<div class="help">数式は <code>$x^2$</code>（文中）、<code>$$\int_0^1 f(x)\,dx$$</code>（独立した行）で書けます。<br>短い空欄は <code>【偶数】</code> のように【】で囲みます。<br>何行にもわたる空欄は、<code>【</code> だけの行と <code>】</code> だけの行で挟みます。間の行がまとめて1つの空欄になります。<br><code>#</code> で始まる行は見出しになります。<br>図は「図を挿入」ボタン、または本文の欄への貼り付け／ドラッグで入ります。<code>![説明|60](fig:…)</code> の <code>60</code> は表示する幅（%）です。図の行を空欄の中に入れると、表示するまで学生には見えません。<br>答えは表示するまで学生の端末に送られません。</div>
+<div class="row"><button id="f-img">図を挿入</button><input type="file" id="f-file" accept="image/*" multiple hidden><button id="f-save">保存</button><button class="go" id="f-send">保存して学生に配信</button></div>
+<p class="note" id="f-info" style="margin:0"></p>
+<div class="pvw">プレビュー（すべて表示した状態）<div class="paper"><div class="sheet" id="pv"></div></div></div>
+</div></section>
+</main>
+
+<div class="bar" id="bar" hidden><div class="in">
+<button class="go" id="b-next">次の空欄を表示 →</button>
+<button id="b-prev">← 1つ戻す</button>
+<button id="b-all">授業終了：すべて表示</button>
+<button id="b-none">すべて隠す</button>
+<span class="st" id="st">空欄をクリックで個別に表示／非表示</span>
+</div></div>
+
+<script type="module">
+const V = '12.11.0';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const local = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+const num = n => n <= 20 ? String.fromCharCode(0x245F + n) : '(' + n + ')';
+const CFG = window.FIREBASE_CONFIG || {};
+const wantTeacher = location.hash === '#teacher';
+
+/* ---------- setup screen when the config is missing ---------- */
+function showSetup(html){ $('v-setup').hidden = false; $('v-sheet').hidden = true; $('setup').innerHTML = html; }
+if (!CFG.apiKey || /ここに/.test(CFG.apiKey) || !CFG.databaseURL) {
+  $('ttl').textContent = '穴埋め授業ボード：初期設定';
+  $('live').textContent = 'まだ Firebase に接続していません'; $('live').classList.add('off');
+  showSetup(`<h2>最初に一度だけ、Firebase の設定をします</h2>
+<p>このページは Google の無料サービス Firebase を使って、先生の操作を学生の端末にすぐ届けます。設定は30分ほどで終わります。</p>
+<ol>
+<li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase コンソール</a>を開き、Google アカウントでログインして「プロジェクトを作成」。名前は自由です（例：anaume-board）。Google アナリティクスはオフで構いません。</li>
+<li>左のメニュー「構築」→「Realtime Database」→「データベースを作成」。場所は「シンガポール（asia-southeast1）」、セキュリティルールは「ロックモード」で開始します。</li>
+<li>「構築」→「Authentication」→「始める」→ ログイン方法で「Google」を有効にします。</li>
+<li>プロジェクトの概要の横の歯車 →「プロジェクトの設定」→ 下の「マイアプリ」で <code>&lt;/&gt;</code>（ウェブ）を押し、アプリを登録します（Hosting のチェックは不要）。表示される <code>firebaseConfig</code> の中身を、このファイルの先頭の <code>FIREBASE_CONFIG</code> に貼り付けます。<code>databaseURL</code> が無い場合は、Realtime Database の画面上部に出ている URL（<code>https://…firebasedatabase.app</code>）を入れてください。</li>
+<li>このファイルを公開します（GitHub Pages など）。公開したアドレスのドメイン（例：<code>yourname.github.io</code>）を、Authentication →「設定」→「承認済みドメイン」に追加します。</li>
+<li>公開したアドレスの最後に <code>#teacher</code> を付けて開き、Google でログインします。画面に出る「セキュリティルール」を Realtime Database →「ルール」に貼り付けて公開すれば完了です。</li>
+</ol>`);
+  throw new Error('config missing');
+}
+
+/* ---------- firebase ---------- */
+const {initializeApp} = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+const D = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+const A = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+const app = initializeApp(CFG);
+const db = D.getDatabase(app);
+const auth = A.getAuth(app);
+const R = p => D.ref(db, p);
+
+/* ---------- rendering ---------- */
+function rich(box, str){
+  const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g; let last = 0, m;
+  while ((m = re.exec(str))) {
+    if (m.index > last) box.append(str.slice(last, m.index));
+    const disp = m[1] != null, tex = disp ? m[1] : m[2], sp = el('span');
+    if (window.katex) { try { katex.render(tex, sp, {displayMode: disp, throwOnError: false, trust: false}); } catch (e) { sp.textContent = m[0]; } }
+    else sp.textContent = m[0];
+    box.append(sp); last = re.lastIndex;
+  }
+  if (last < str.length) box.append(str.slice(last));
+  return box;
+}
+function figOf(line){
+  const m = /^!\[([^\]]*)\]\((fig:[A-Za-z0-9_-]+)\)$/.exec(line);
+  if (!m) return null;
+  const [cap, w] = m[1].split('|');
+  return {id: m[2].slice(4), cap: (cap || '').trim(), w: Math.min(100, Math.max(10, parseInt(w, 10) || 100))};
+}
+const figCache = new Map();
+function figData(id){
+  if (!figCache.has(id)) figCache.set(id, D.get(R('figs/' + id)).then(s => s.val()).catch(() => null));
+  return figCache.get(id);
+}
+function renderFig(f){
+  const fg = el('figure', 'fig'), im = el('img');
+  im.alt = f.cap || '図'; im.style.width = f.w + '%';
+  figData(f.id).then(u => { if (typeof u === 'string' && /^data:image\//.test(u)) im.src = u; else im.alt = '（図を読み込めませんでした）'; });
+  fg.append(im); if (f.cap && f.cap !== '図') fg.append(el('figcaption', '', f.cap));
+  return fg;
+}
+function closeBlk(b, cur){ b.figs = cur.filter(figOf).length; b.lines = Math.max(b.figs ? 0 : 1, cur.length - b.figs); }
+function parse(src){
+  const blocks = [], answers = []; let cur = null, curB = null;
+  for (const raw of src.split('\n')) {
+    const line = raw.trim();
+    if (cur) {
+      if (line === '】' || line === ']]') { closeBlk(curB, cur); cur = null; continue; }
+      if (line) cur.push(line); continue;
+    }
+    if (!line) continue;
+    if (line === '【' || line === '[[') { cur = []; answers.push(cur); curB = {blk: answers.length, lines: 1}; blocks.push(curB); continue; }
+    if (line.startsWith('#')) { blocks.push({h: line.replace(/^#+\s*/, '')}); continue; }
+    const f = figOf(line); if (f) { blocks.push({f: line}); continue; }
+    const parts = []; let last = 0; const re = /【([^】]+)】|\[\[(.+?)\]\]/g; let m;
+    while ((m = re.exec(line))) {
+      if (m.index > last) parts.push(line.slice(last, m.index));
+      answers.push((m[1] ?? m[2]).trim()); parts.push({b: answers.length}); last = re.lastIndex;
+    }
+    if (last < line.length) parts.push(line.slice(last));
+    blocks.push({p: parts});
+  }
+  if (cur) closeBlk(curB, cur);
+  return {blocks, answers};
+}
+
+let S = null, teacher = false, mode = 'student', sheet = null, revealed = new Set(), newly = new Set(), zoom = local('kz-zoom') || 1;
+const arr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.keys(v).sort((a, b) => a - b).map(k => v[k]) : v);
+
+function blank(n, blk, ans, on, tch){
+  const b = el(blk ? 'div' : 'span', (blk ? 'blk' : 'bk') + (on ? ' on' : '') + (newly.has(n) ? ' new' : '') + (tch ? ' tch' : ''));
+  b.dataset.n = n;
+  if (tch) { b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', on); b.title = on ? 'クリックで隠す' : 'クリックで表示'; }
+  ans = arr(ans);
+  if (blk) {
+    b.append(el('span', 'n', num(n) + (ans ? '' : '　先生が書き込むと表示されます' + (blk.figs ? '（図あり）' : ''))));
+    if (ans) for (const ln of ans) { const f = figOf(ln); b.append(f ? renderFig(f) : rich(el('div', 'ln'), ln)); }
+    else { const g = el('div', 'gap'); g.style.setProperty('--k', (blk.lines || 0) + (blk.figs || 0) * 5 || 1); b.append(g); }
+  } else {
+    b.append(el('span', 'n', num(n)));
+    b.append(ans ? rich(el('span', 'a'), ans) : el('span', 'a', '　'));
+  }
+  if (!tch) b.setAttribute('aria-label', '空欄' + n + (ans ? '' : '：まだ表示されていません'));
+  return b;
+}
+function renderInto(box, blocks, ansOf, onOf, tch){
+  box.textContent = '';
+  for (const b of arr(blocks) || []) {
+    if (b.h != null) { box.append(rich(el('h2'), b.h)); continue; }
+    if (b.f) { const f = figOf(b.f); if (f) box.append(renderFig(f)); continue; }
+    if (b.blk != null) { box.append(blank(b.blk, b, ansOf(b.blk), onOf(b.blk), tch)); continue; }
+    const p = el('p');
+    for (const part of arr(b.p) || []) p.append(typeof part === 'string' ? rich(el('span'), part) : blank(part.b, null, ansOf(part.b), onOf(part.b), tch));
+    box.append(p);
+  }
+}
+function renderSheet(){
+  const box = $('sheet'); box.style.setProperty('--z', zoom);
+  const tch = teacher && mode === 'lesson' && sheet;
+  const on = n => revealed.has(n);
+  if (!S && !tch) { box.textContent = ''; box.append(el('p', '', 'まだプリントが配信されていません。先生が配信すると、ここに表示されます。')); $('ttl').textContent = '穴埋め授業ボード'; $('cnt').textContent = ''; $('done').hidden = true; return; }
+  if (tch) renderInto(box, sheet.blocks, n => sheet.answers[n - 1], on, true);
+  else renderInto(box, S.blocks, n => on(n) && S.answers ? S.answers['n' + n] : null, on, false);
+  const total = tch ? sheet.answers.length : (S.total || 0);
+  $('ttl').textContent = (tch ? sheet.title : S.title) || '穴埋めプリント';
+  $('cnt').textContent = revealed.size + ' / ' + total + ' 表示中';
+  $('pbar').style.width = (total ? revealed.size / total * 100 : 0) + '%';
+  $('done').hidden = !!tch || !(total && revealed.size >= total);
+}
+function show(m){
+  if (!teacher && m !== 'student') m = 'student';
+  mode = m;
+  for (const [id, v] of [['t-lesson','lesson'],['t-edit','edit'],['t-preview','preview']]) $(id).setAttribute('aria-selected', m === v);
+  $('v-edit').hidden = m !== 'edit'; $('v-sheet').hidden = m === 'edit';
+  $('bar').hidden = m !== 'lesson';
+  $('note').textContent = m === 'lesson' ? 'キーボード：→ / スペースで次を表示、← で1つ戻す。学生の画面にはすぐ反映されます。スマホでも先生用画面を開けば、リモコンとして使えます。' : '';
+  if (m === 'edit') loadList();
+  else renderSheet();
+}
+
+/* ---------- students (and everyone): live sheet ---------- */
+const conn = { ok: false };
+D.onValue(R('.info/connected'), s => {
+  conn.ok = !!s.val();
+  $('live').classList.toggle('off', !conn.ok);
+  setLive();
+  if (conn.ok && !teacher) { const me = D.push(R('presence')); D.onDisconnect(me).remove(); D.set(me, true).catch(() => {}); presenceRef = me; }
+});
+let presenceRef = null, students = 0;
+function setLive(){
+  $('live').textContent = !conn.ok ? '接続が切れています。再接続を待っています…' : teacher ? '先生として表示中・接続中の学生 ' + students + ' 人' : '先生が書き込むと自動で表示されます';
+}
+D.onValue(R('live'), s => {
+  S = s.val();
+  const was = revealed;
+  revealed = new Set(Object.keys((S && S.answers) || {}).filter(k => /^n\d+$/.test(k)).map(k => +k.slice(1)));
+  newly = new Set([...revealed].filter(n => !was.has(n)));
+  if (S && S.sheetId && sheet && sheet.id !== S.sheetId && teacher) loadSheet(S.sheetId);
+  if (mode !== 'edit') renderSheet();
+  if (!teacher && newly.size && newly.size <= 2) { const t = document.querySelector('.new'); if (t) { const r = t.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) t.scrollIntoView({block: 'center', behavior: 'smooth'}); } }
+}, () => { $('sheet').textContent = '読み込めませんでした。先生にお知らせください（セキュリティルールが未設定の可能性があります）。'; });
+
+/* ---------- teacher ---------- */
+async function loadSheet(id){
+  const s = await D.get(R('sheets/' + id)); const d = s.val();
+  if (!d) { sheet = null; return; }
+  sheet = {id, title: d.title, src: d.src, ...parse(d.src)};
+  if (mode !== 'edit') renderSheet();
+}
+function rulesFor(uid){
+  const t = `auth != null && auth.uid === '${uid}'`;
+  return JSON.stringify({rules: {live: {'.read': true, '.write': t}, figs: {'$id': {'.read': true, '.write': t}}, sheets: {'.read': t, '.write': t}, presence: {'.read': t, '$id': {'.write': true, '.validate': 'newData.val() === true'}}}}, null, 2);
+}
+async function startTeacher(user){
+  try { await D.get(R('sheets')); }
+  catch (e) {
+    $('v-setup').hidden = false;
+    $('setup').innerHTML = '';
+    const box = el('div', 'warn');
+    box.append(el('h2', '', '最後の設定：セキュリティルール'));
+    box.append(el('p', '', 'Firebase コンソールの Realtime Database →「ルール」タブを開き、中身をすべて次の内容に置き換えて「公開」を押してください。その後このページを読み込み直します。'));
+    const pre = el('pre', '', rulesFor(user.uid)); box.append(pre);
+    const cp = el('button', 'go', 'ルールをコピー'); cp.onclick = () => navigator.clipboard.writeText(pre.textContent).then(() => cp.textContent = 'コピーしました').catch(() => cp.textContent = 'コピーできません。選択してコピーしてください');
+    box.append(cp); $('setup').append(box);
+    $('v-sheet').hidden = true; return;
+  }
+  teacher = true; $('tabs').hidden = false;
+  D.onValue(R('presence'), s => { students = s.size || 0; setLive(); });
+  if (presenceRef) D.remove(presenceRef).catch(() => {});
+  if (S && S.sheetId) await loadSheet(S.sheetId);
+  setLive();
+  show(sheet ? 'lesson' : 'edit');
+}
+if (wantTeacher) {
+  A.onAuthStateChanged(auth, u => {
+    if (u) { startTeacher(u); return; }
+    $('v-setup').hidden = false;
+    $('setup').innerHTML = '<h2>先生用ログイン</h2><p>プリントを作って配信するには、Firebase を設定した Google アカウントでログインします。学生はログイン不要です。</p>';
+    const b = el('button', 'go', 'Google でログイン');
+    b.onclick = () => A.signInWithPopup(auth, new A.GoogleAuthProvider()).then(() => { $('v-setup').hidden = true; $('v-sheet').hidden = false; }).catch(e => { b.textContent = 'ログインできませんでした（' + (e.code || e.message) + '）'; });
+    $('setup').append(b);
+  });
+}
+$('t-out').onclick = () => A.signOut(auth).then(() => { location.hash = ''; location.reload(); });
+
+/* lesson controls: each change goes straight to every student */
+async function setAns(n, on){
+  if (!sheet) return;
+  if (S && S.sheetId !== sheet.id) { $('st').textContent = '別のプリントが配信中です。「プリントを編集」から配信してください。'; return; }
+  newly = new Set(on ? [n] : []);
+  try { await D.set(R('live/answers/n' + n), on ? sheet.answers[n - 1] : null); $('st').textContent = on ? num(n) + ' を表示しました' : num(n) + ' を隠しました'; }
+  catch (e) { $('st').textContent = '反映できませんでした（' + (e.code || e.message) + '）'; }
+}
+const toggle = n => setAns(n, !revealed.has(n));
+function next(){ if (!sheet) return; for (let i = 1; i <= sheet.answers.length; i++) if (!revealed.has(i)) { setAns(i, true); const t = document.querySelector('[data-n="' + i + '"]'); if (t) t.scrollIntoView({block: 'center', behavior: 'smooth'}); return; } }
+function prev(){ const a = [...revealed]; if (a.length) setAns(Math.max(...a), false); }
+$('sheet').addEventListener('click', e => { if (!teacher || mode !== 'lesson') return; const b = e.target.closest('[data-n]'); if (b) toggle(+b.dataset.n); });
+$('sheet').addEventListener('keydown', e => { if (!teacher || mode !== 'lesson' || e.key !== 'Enter') return; const b = e.target.closest('[data-n]'); if (b) { e.preventDefault(); e.stopPropagation(); toggle(+b.dataset.n); } });
+$('b-next').onclick = next; $('b-prev').onclick = prev;
+$('b-all').onclick = () => { if (!sheet) return; const o = {}; sheet.answers.forEach((a, i) => o['n' + (i + 1)] = a); newly = new Set(); D.update(R('live/answers'), o); };
+$('b-none').onclick = () => { newly = new Set(); D.set(R('live/answers'), null); };
+document.addEventListener('keydown', e => {
+  if (!teacher || mode !== 'lesson' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+});
+$('t-lesson').onclick = () => show('lesson'); $('t-edit').onclick = () => show('edit');
+$('t-preview').onclick = () => { const t = teacher; teacher = false; mode = 'preview'; renderSheet(); teacher = t; for (const [id, v] of [['t-lesson','lesson'],['t-edit','edit'],['t-preview','preview']]) $(id).setAttribute('aria-selected', v === 'preview'); $('v-edit').hidden = true; $('v-sheet').hidden = false; $('bar').hidden = true; };
+
+/* editor */
+const DEMO = '# √2 が無理数であることの証明\n$\\sqrt{2}$ が有理数であると仮定する。（背理法）\nすると、互いに素な自然数 $p,\\ q$ を用いて $\\sqrt{2} = \\dfrac{p}{q}$ と表せる。\n両辺を2乗して分母を払うと\n【\n$$p^2 = 2q^2$$\n】\nよって $p^2$ は偶数なので、$p$ は【偶数】である。\n$p = 2k$（$k$ は自然数）とおいて代入すると\n【\n$$4k^2 = 2q^2 \\quad\\text{すなわち}\\quad q^2 = 2k^2$$\nよって $q^2$ は偶数なので、$q$ も偶数である。\n】\nこれは $p,\\ q$ が【互いに素】であることに矛盾する。\nしたがって、$\\sqrt{2}$ は【無理数】である。$\\blacksquare$';
+let editId = null, list = {};
+async function loadList(){
+  const s = await D.get(R('sheets')).catch(() => null); list = (s && s.val()) || {};
+  const ids = Object.keys(list).sort((a, b) => (list[b].at || 0) - (list[a].at || 0));
+  const sel = $('f-list'); sel.textContent = '';
+  for (const id of ids) { const o = el('option', '', (list[id].title || '無題') + (S && S.sheetId === id ? '（配信中）' : '')); o.value = id; sel.append(o); }
+  if (!ids.length) { const o = el('option', '', '保存済みのプリントはありません'); o.value = ''; sel.append(o); }
+  pick(editId && list[editId] ? editId : (sheet && list[sheet.id] ? sheet.id : ids[0] || null));
+}
+function pick(id){
+  editId = id; $('f-list').value = id || '';
+  $('f-title').value = id ? list[id].title : '√2 が無理数であることの証明（例）';
+  $('f-src').value = id ? list[id].src : DEMO; info();
+}
+$('f-list').onchange = e => pick(e.target.value || null);
+$('f-new').onclick = () => { editId = null; $('f-title').value = ''; $('f-src').value = ''; info(); $('f-title').focus(); };
+$('f-del').onclick = async () => {
+  if (!editId) return;
+  if ($('f-del').dataset.sure !== editId) { $('f-del').dataset.sure = editId; $('f-del').textContent = 'もう一度押すと削除'; return; }
+  $('f-del').dataset.sure = ''; $('f-del').textContent = 'このプリントを削除';
+  await D.remove(R('sheets/' + editId)); editId = null; loadList();
+};
+let pvT = null;
+function info(){
+  const r = parse($('f-src').value), n = r.answers.length, k = r.blocks.filter(b => b.blk != null).length;
+  $('f-info').textContent = '空欄 ' + n + ' 個（うち複数行 ' + k + ' 個）' + (n ? '' : '：【　】で囲んだ部分がありません') + '。配信すると、すべて隠した状態から始まります。';
+  clearTimeout(pvT); pvT = setTimeout(() => renderInto($('pv'), r.blocks, i => r.answers[i - 1], () => true, false), 250);
+}
+$('f-src').addEventListener('input', info);
+async function save(){
+  const src = $('f-src').value, title = $('f-title').value.trim() || '穴埋めプリント';
+  if (!parse(src).answers.length) { $('f-info').textContent = '【　】で囲んだ空欄が1つもありません。'; return null; }
+  if (!editId) editId = D.push(R('sheets')).key;
+  await D.set(R('sheets/' + editId), {title, src, at: Date.now()});
+  return {id: editId, title, src};
+}
+$('f-save').onclick = async () => { const d = await save().catch(e => ($('f-info').textContent = '保存できませんでした（' + (e.code || e.message) + '）', null)); if (d) { $('f-info').textContent = '保存しました。'; loadList(); } };
+$('f-send').onclick = async () => {
+  const d = await save().catch(e => ($('f-info').textContent = '保存できませんでした（' + (e.code || e.message) + '）', null)); if (!d) return;
+  const r = parse(d.src);
+  sheet = {id: d.id, title: d.title, src: d.src, ...r};
+  await D.set(R('live'), {sheetId: d.id, title: d.title, total: r.answers.length, blocks: r.blocks, at: Date.now()});
+  show('lesson');
+};
+
+/* figures: shrunk and stored in the database as data URLs (no paid storage needed) */
+async function toDataURL(file){
+  const bm = await createImageBitmap(file), M = 1400, sc = Math.min(1, M / Math.max(bm.width, bm.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bm.width * sc); c.height = Math.round(bm.height * sc);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bm, 0, 0, c.width, c.height);
+  let u = c.toDataURL('image/png');
+  if (u.length > 700000) u = c.toDataURL('image/jpeg', .85);
+  return u;
+}
+async function addFigs(files){
+  const imgs = [...files].filter(f => /^image\//.test(f.type)); if (!imgs.length) return;
+  const ta = $('f-src');
+  for (const f of imgs) {
+    $('f-info').textContent = '図を保存中…';
+    try {
+      const u = await toDataURL(f), key = D.push(R('figs')).key;
+      await D.set(R('figs/' + key), u); figCache.set(key, Promise.resolve(u));
+      const ins = '\n![図|60](fig:' + key + ')\n', a = ta.selectionStart ?? ta.value.length;
+      ta.value = ta.value.slice(0, a) + ins + ta.value.slice(ta.selectionEnd ?? a);
+      ta.selectionStart = ta.selectionEnd = a + ins.length;
+    } catch (e) { $('f-info').textContent = '図を保存できませんでした（' + (e.code || e.message || e) + '）'; return; }
+  }
+  info();
+}
+$('f-img').onclick = () => $('f-file').click();
+$('f-file').onchange = e => { addFigs(e.target.files); e.target.value = ''; };
+$('f-src').addEventListener('paste', e => { const fs = [...(e.clipboardData?.files || [])]; if (fs.some(f => /^image\//.test(f.type))) { e.preventDefault(); addFigs(fs); } });
+$('f-src').addEventListener('dragover', e => { e.preventDefault(); $('f-src').classList.add('drop'); });
+$('f-src').addEventListener('dragleave', () => $('f-src').classList.remove('drop'));
+$('f-src').addEventListener('drop', e => { $('f-src').classList.remove('drop'); const fs = [...(e.dataTransfer?.files || [])]; if (fs.length) { e.preventDefault(); addFigs(fs); } });
+
+/* students: keep the finished print */
+$('pr').onclick = () => window.print();
+$('dl').onclick = () => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const title = (S && S.title) || 'プリント';
+  const doc = '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><style>body{margin:0;padding:24px 16px;font:17px/2 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;color:#17201c;background:#fff}main{max-width:820px;margin:0 auto}h1{font-size:26px;line-height:1.3;border-bottom:3px solid #1f4a3a;padding-bottom:6px}h2{font-size:20px;border-bottom:2px solid #17201c}p{margin:0;border-bottom:1px dashed #d9e2dc}.bk,.blk{border:1.5px solid #c9a400;background:#fff8d6;border-radius:6px;padding:0 .4em;margin:0 .15em}.blk{display:block;padding:.4em .8em;margin:.5em 0}.n{color:#5b6a62;font-size:.8em;margin-right:.3em}.blk .n{display:block}.katex-display{margin:.3em 0;overflow-x:auto}.fig{margin:.6em 0;text-align:center;line-height:1.5}.fig img{max-width:100%;height:auto}.fig figcaption{font-size:.85em;color:#5b6a62}@media print{.bk,.blk{background:none}}</style></head><body><main><h1>' + esc(title) + '</h1>' + $('sheet').innerHTML + '</main></body></html>';
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([doc], {type: 'text/html'})); a.download = (title.replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'print') + '.html';
+  document.body.append(a); a.click(); a.remove();
+};
+
+/* text size */
+$('zm').onclick = () => { zoom = Math.max(.8, +(zoom - .15).toFixed(2)); local('kz-zoom', zoom); if (mode !== 'edit') renderSheet(); };
+$('zp').onclick = () => { zoom = Math.min(2.2, +(zoom + .15).toFixed(2)); local('kz-zoom', zoom); if (mode !== 'edit') renderSheet(); };
+window.addEventListener('load', () => { if (mode !== 'edit') renderSheet(); });
+</script>
+</body></html>
