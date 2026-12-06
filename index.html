@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>穴埋め授業ボード</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物理数学 授業プリント</title><meta name="description" content="物理数学の授業で、先生が配信する穴埋めプリントを学生の端末に表示するページです。ログインや個人情報の入力はありません。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -76,7 +76,12 @@ main{max-width:880px;margin:0 auto}
 .fig{margin:.6em 0;text-align:center;line-height:1.5}
 .fig img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px;border:1px solid var(--line);vertical-align:top;min-height:40px}
 .fig figcaption{font-size:.85em;color:var(--mute);margin-top:.3em}
+.q{margin:.9em 0 .4em;padding:.5em .9em;border:1.5px solid var(--ink);border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,var(--paper));line-height:1.8}
+.q strong:first-child{display:inline-block;margin-right:.4em;padding:0 .5em;border-radius:6px;background:var(--board);color:#fff;font-size:.9em}
+.sheet strong{font-weight:700}
+.sheet hr{border:0;border-top:3px double var(--edge);margin:1.6em 0 1.2em}
 .note{color:var(--mute);font-size:14px;margin:14px 2px 0}
+.about{color:var(--mute);font-size:13px;line-height:1.7;margin:28px 2px 8px;padding-top:12px;border-top:1px solid var(--line)}
 .bar{position:sticky;bottom:0;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px max(4vw,16px);z-index:5}
 .bar .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .go{background:var(--board);color:#fff;border-color:var(--board)}
@@ -96,7 +101,7 @@ main{max-width:880px;margin:0 auto}
 .setup ol{margin:0;padding-left:1.4em;line-height:1.9}
 .setup pre{background:var(--bg);border-radius:10px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0}
 .warn{border:2px solid #c0392b;border-radius:12px;padding:14px 16px;background:var(--paper)}
-@media(max-width:600px){.bar .st{width:100%;margin:0}.blk{padding:.4em .6em}}
+@media(max-width:600px){.bar .st{width:100%;margin:0}.blk{padding:.4em .6em}.fig img{width:92%!important}}
 @media print{.top .meta,.tabs,.bar,.done,.note,#v-edit{display:none!important}.top{background:none;color:#000;padding:0 0 8px}.top h1{color:#000}body{background:#fff}.paper{border:0;padding:0}.on{background:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -121,12 +126,13 @@ main{max-width:880px;margin:0 auto}
 <div class="done" id="done" hidden><span>すべて記入済みです。このプリントを保存できます。</span><button id="pr">印刷・PDFで保存</button><button id="dl">ファイルで保存</button></div>
 <div class="paper"><div class="sheet" id="sheet"><p>まだプリントが配信されていません。先生が配信すると、ここに表示されます。</p></div></div>
 <p class="note" id="note"></p>
+<footer class="about">このページは、物理数学の授業で先生が配信する穴埋めプリントを表示するためのものです。学生がログインしたり、パスワードや個人情報を入力したりすることはありません。</footer>
 </section>
 <section id="v-edit" hidden><div class="paper ed">
 <div class="row"><select id="f-list" aria-label="保存済みのプリント"></select><button id="f-new">新しいプリント</button><button id="f-del">このプリントを削除</button></div>
 <label>タイトル<input id="f-title" maxlength="80"></label>
 <label>本文<textarea id="f-src" spellcheck="false"></textarea></label>
-<div class="help">数式は <code>$x^2$</code>（文中）、<code>$$\int_0^1 f(x)\,dx$$</code>（独立した行）で書けます。<br>短い空欄は <code>【偶数】</code> のように【】で囲みます。<br>何行にもわたる空欄は、<code>【</code> だけの行と <code>】</code> だけの行で挟みます。間の行がまとめて1つの空欄になります。<br><code>#</code> で始まる行は見出しになります。<br>図は「図を挿入」ボタン、または本文の欄への貼り付け／ドラッグで入ります。<code>![説明|60](fig:…)</code> の <code>60</code> は表示する幅（%）です。図の行を空欄の中に入れると、表示するまで学生には見えません。<br>答えは表示するまで学生の端末に送られません。</div>
+<div class="help">数式は <code>$x^2$</code>（文中）、<code>$$\int_0^1 f(x)\,dx$$</code>（独立した行）で書けます。<br>短い空欄は <code>【偶数】</code> のように【】で囲みます。<br>何行にもわたる空欄は、<code>【</code> だけの行と <code>】</code> だけの行で挟みます。間の行がまとめて1つの空欄になります。<br><code>#</code> で始まる行は見出しになります。<code>&gt;</code> で始まる行は問いの枠、<code>---</code> だけの行は区切り線、<code>**太字**</code> は太字になります。<br>本文に <code>![|55](fig:fig1-1)</code> のように図の名前が書いてあるときは、「図を挿入」で <code>fig1-1.jpg</code> など同じ名前の画像をまとめて選ぶと、それぞれの場所に入ります。<br>図は「図を挿入」ボタン、または本文の欄への貼り付け／ドラッグで入ります。<code>![説明|60](fig:…)</code> の <code>60</code> は表示する幅（%）です。図の行を空欄の中に入れると、表示するまで学生には見えません。<br>答えは表示するまで学生の端末に送られません。</div>
 <div class="row"><button id="f-img">図を挿入</button><input type="file" id="f-file" accept="image/*" multiple hidden><button id="f-save">保存</button><button class="go" id="f-send">保存して学生に配信</button></div>
 <p class="note" id="f-info" style="margin:0"></p>
 <div class="pvw">プレビュー（すべて表示した状態）<div class="paper"><div class="sheet" id="pv"></div></div></div>
@@ -178,7 +184,17 @@ const auth = A.getAuth(app);
 const R = p => D.ref(db, p);
 
 /* ---------- rendering ---------- */
+// **太字** → 太字。数式は太字の中でも外でも使える
 function rich(box, str){
+  const re = /\*\*([\s\S]+?)\*\*/g; let last = 0, m;
+  while ((m = re.exec(str))) {
+    if (m.index > last) richMath(box, str.slice(last, m.index));
+    box.append(richMath(el('strong'), m[1])); last = re.lastIndex;
+  }
+  if (last < str.length) richMath(box, str.slice(last));
+  return box;
+}
+function richMath(box, str){
   const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g; let last = 0, m;
   while ((m = re.exec(str))) {
     if (m.index > last) box.append(str.slice(last, m.index));
@@ -220,6 +236,8 @@ function parse(src){
     if (!line) continue;
     if (line === '【' || line === '[[') { cur = []; answers.push(cur); curB = {blk: answers.length, lines: 1}; blocks.push(curB); continue; }
     if (line.startsWith('#')) { blocks.push({h: line.replace(/^#+\s*/, '')}); continue; }
+    if (/^(>|＞)\s?/.test(line)) { blocks.push({q: line.replace(/^(>|＞)\s?/, '')}); continue; }
+    if (/^-{3,}$/.test(line)) { blocks.push({hr: 1}); continue; }
     const f = figOf(line); if (f) { blocks.push({f: line}); continue; }
     const parts = []; let last = 0; const re = /【([^】]+)】|\[\[(.+?)\]\]/g; let m;
     while ((m = re.exec(line))) {
@@ -256,6 +274,8 @@ function renderInto(box, blocks, ansOf, onOf, tch){
   box.textContent = '';
   for (const b of arr(blocks) || []) {
     if (b.h != null) { box.append(rich(el('h2'), b.h)); continue; }
+    if (b.q != null) { box.append(rich(el('div', 'q'), b.q)); continue; }
+    if (b.hr) { box.append(el('hr')); continue; }
     if (b.f) { const f = figOf(b.f); if (f) box.append(renderFig(f)); continue; }
     if (b.blk != null) { box.append(blank(b.blk, b, ansOf(b.blk), onOf(b.blk), tch)); continue; }
     const p = el('p');
@@ -344,8 +364,8 @@ if (wantTeacher) {
   A.onAuthStateChanged(auth, u => {
     if (u) { startTeacher(u); return; }
     $('v-setup').hidden = false;
-    $('setup').innerHTML = '<h2>先生用ログイン</h2><p>プリントを作って配信するには、Firebase を設定した Google アカウントでログインします。学生はログイン不要です。</p>';
-    const b = el('button', 'go', 'Google でログイン');
+    $('setup').innerHTML = '<h2>担当教員の画面</h2><p>この画面は、授業の担当教員がプリントを作成・配信するときにだけ使います。学生はこの画面を使いません。</p>';
+    const b = el('button', 'go', '担当教員としてログイン');
     b.onclick = () => A.signInWithPopup(auth, new A.GoogleAuthProvider()).then(() => { $('v-setup').hidden = true; $('v-sheet').hidden = false; }).catch(e => { b.textContent = 'ログインできませんでした（' + (e.code || e.message) + '）'; });
     $('setup').append(b);
   });
@@ -381,7 +401,7 @@ const DEMO = '# √2 が無理数であることの証明\n$\\sqrt{2}$ が有理
 let editId = null, list = {};
 async function loadList(){
   const s = await D.get(R('sheets')).catch(() => null); list = (s && s.val()) || {};
-  const ids = Object.keys(list).sort((a, b) => (list[b].at || 0) - (list[a].at || 0));
+  const col = new Intl.Collator('ja', {numeric: true}); const ids = Object.keys(list).sort((a, b) => col.compare(list[a].title || '', list[b].title || ''));
   const sel = $('f-list'); sel.textContent = '';
   for (const id of ids) { const o = el('option', '', (list[id].title || '無題') + (S && S.sheetId === id ? '（配信中）' : '')); o.value = id; sel.append(o); }
   if (!ids.length) { const o = el('option', '', '保存済みのプリントはありません'); o.value = ''; sel.append(o); }
@@ -434,18 +454,22 @@ async function toDataURL(file){
 }
 async function addFigs(files){
   const imgs = [...files].filter(f => /^image\//.test(f.type)); if (!imgs.length) return;
-  const ta = $('f-src');
+  const ta = $('f-src'); let placed = 0;
   for (const f of imgs) {
     $('f-info').textContent = '図を保存中…';
     try {
-      const u = await toDataURL(f), key = D.push(R('figs')).key;
+      const name = f.name.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9_-]/g, '');
+      const named = name && ta.value.includes('(fig:' + name + ')');
+      const u = await toDataURL(f), key = named ? name : D.push(R('figs')).key;
       await D.set(R('figs/' + key), u); figCache.set(key, Promise.resolve(u));
+      if (named) { placed++; continue; }
       const ins = '\n![図|60](fig:' + key + ')\n', a = ta.selectionStart ?? ta.value.length;
       ta.value = ta.value.slice(0, a) + ins + ta.value.slice(ta.selectionEnd ?? a);
       ta.selectionStart = ta.selectionEnd = a + ins.length;
     } catch (e) { $('f-info').textContent = '図を保存できませんでした（' + (e.code || e.message || e) + '）'; return; }
   }
   info();
+  if (placed) $('f-info').textContent = '図 ' + placed + ' 枚を本文の指定の場所に入れました。' + $('f-info').textContent;
 }
 $('f-img').onclick = () => $('f-file').click();
 $('f-file').onchange = e => { addFigs(e.target.files); e.target.value = ''; };
@@ -459,7 +483,7 @@ $('pr').onclick = () => window.print();
 $('dl').onclick = () => {
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const title = (S && S.title) || 'プリント';
-  const doc = '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><style>body{margin:0;padding:24px 16px;font:17px/2 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;color:#17201c;background:#fff}main{max-width:820px;margin:0 auto}h1{font-size:26px;line-height:1.3;border-bottom:3px solid #1f4a3a;padding-bottom:6px}h2{font-size:20px;border-bottom:2px solid #17201c}p{margin:0;border-bottom:1px dashed #d9e2dc}.bk,.blk{border:1.5px solid #c9a400;background:#fff8d6;border-radius:6px;padding:0 .4em;margin:0 .15em}.blk{display:block;padding:.4em .8em;margin:.5em 0}.n{color:#5b6a62;font-size:.8em;margin-right:.3em}.blk .n{display:block}.katex-display{margin:.3em 0;overflow-x:auto}.fig{margin:.6em 0;text-align:center;line-height:1.5}.fig img{max-width:100%;height:auto}.fig figcaption{font-size:.85em;color:#5b6a62}@media print{.bk,.blk{background:none}}</style></head><body><main><h1>' + esc(title) + '</h1>' + $('sheet').innerHTML + '</main></body></html>';
+  const doc = '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><style>body{margin:0;padding:24px 16px;font:17px/2 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;color:#17201c;background:#fff}main{max-width:820px;margin:0 auto}h1{font-size:26px;line-height:1.3;border-bottom:3px solid #1f4a3a;padding-bottom:6px}h2{font-size:20px;border-bottom:2px solid #17201c}p{margin:0;border-bottom:1px dashed #d9e2dc}.bk,.blk{border:1.5px solid #c9a400;background:#fff8d6;border-radius:6px;padding:0 .4em;margin:0 .15em}.blk{display:block;padding:.4em .8em;margin:.5em 0}.n{color:#5b6a62;font-size:.8em;margin-right:.3em}.blk .n{display:block}.katex-display{margin:.3em 0;overflow-x:auto}.fig{margin:.6em 0;text-align:center;line-height:1.5}.fig img{max-width:100%;height:auto}.fig figcaption{font-size:.85em;color:#5b6a62}.q{margin:.9em 0 .4em;padding:.4em .8em;border:1.5px solid #17201c;border-radius:8px;background:#f3f5f3;line-height:1.8}hr{border:0;border-top:3px double #9fb2a7;margin:1.4em 0}@media print{.bk,.blk{background:none}}</style></head><body><main><h1>' + esc(title) + '</h1>' + $('sheet').innerHTML + '</main></body></html>';
   const a = el('a'); a.href = URL.createObjectURL(new Blob([doc], {type: 'text/html'})); a.download = (title.replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'print') + '.html';
   document.body.append(a); a.click(); a.remove();
 };
