@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物理数学 授業プリント</title><meta name="description" content="物理数学の授業で、先生が配信する穴埋めプリントを学生の端末に表示するページです。ログインや個人情報の入力はありません。">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>穴埋め授業ボード</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -81,7 +81,6 @@ main{max-width:880px;margin:0 auto}
 .sheet strong{font-weight:700}
 .sheet hr{border:0;border-top:3px double var(--edge);margin:1.6em 0 1.2em}
 .note{color:var(--mute);font-size:14px;margin:14px 2px 0}
-.about{color:var(--mute);font-size:13px;line-height:1.7;margin:28px 2px 8px;padding-top:12px;border-top:1px solid var(--line)}
 .bar{position:sticky;bottom:0;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px max(4vw,16px);z-index:5}
 .bar .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .go{background:var(--board);color:#fff;border-color:var(--board)}
@@ -126,7 +125,6 @@ main{max-width:880px;margin:0 auto}
 <div class="done" id="done" hidden><span>すべて記入済みです。このプリントを保存できます。</span><button id="pr">印刷・PDFで保存</button><button id="dl">ファイルで保存</button></div>
 <div class="paper"><div class="sheet" id="sheet"><p>まだプリントが配信されていません。先生が配信すると、ここに表示されます。</p></div></div>
 <p class="note" id="note"></p>
-<footer class="about">このページは、物理数学の授業で先生が配信する穴埋めプリントを表示するためのものです。学生がログインしたり、パスワードや個人情報を入力したりすることはありません。</footer>
 </section>
 <section id="v-edit" hidden><div class="paper ed">
 <div class="row"><select id="f-list" aria-label="保存済みのプリント"></select><button id="f-new">新しいプリント</button><button id="f-del">このプリントを削除</button></div>
@@ -364,8 +362,8 @@ if (wantTeacher) {
   A.onAuthStateChanged(auth, u => {
     if (u) { startTeacher(u); return; }
     $('v-setup').hidden = false;
-    $('setup').innerHTML = '<h2>担当教員の画面</h2><p>この画面は、授業の担当教員がプリントを作成・配信するときにだけ使います。学生はこの画面を使いません。</p>';
-    const b = el('button', 'go', '担当教員としてログイン');
+    $('setup').innerHTML = '<h2>先生用ログイン</h2><p>プリントを作って配信するには、Firebase を設定した Google アカウントでログインします。学生はログイン不要です。</p>';
+    const b = el('button', 'go', 'Google でログイン');
     b.onclick = () => A.signInWithPopup(auth, new A.GoogleAuthProvider()).then(() => { $('v-setup').hidden = true; $('v-sheet').hidden = false; }).catch(e => { b.textContent = 'ログインできませんでした（' + (e.code || e.message) + '）'; });
     $('setup').append(b);
   });
